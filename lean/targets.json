@@ -24,6 +24,30 @@
           "value": "利用图的邻接关系与各块的像空间，通过有限线性方程判定每个内部阶数的 Arveson 极点。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph has vacuous vertex-indexed conditions. At one vertex the sole block is the identity. Empty neighborhoods yield zero sums. Singular blocks and reducible arrays remain in scope.",
+        "correspondence": {
+          "conclusion": "Arveson extremality at each point is equivalent to the homogeneous system in the block images having only the zero solution.",
+          "correspondence": "The finite neighbor filters match the source adjacency sums. The two finite index embeddings encode the dilation coordinate ranges. The matrix-vector preimage condition expresses membership in the block image.",
+          "definitions": "The source defines graph quantum magic squares by complex positive semidefinite blocks, unit row and column sums, and adjacency commutation. The dilation definition applies to reducible arrays as well.",
+          "hypotheses": "The graph is any finite simple graph and the point is a graph magic square at a positive internal level. A dilation is in the same family with prescribed upper-left blocks and a positive added level.",
+          "reviewer": "site-review-cEdnKRmwEVu3wFvowUNv40SisCnRLmx6ZYJW-PZsKmE",
+          "scope": "Section Four, subsection Two asks for the full pointwise classification. The present target specifies a finite linear criterion. Corollary Three dot Twelve establishes extremality of graph quantum permutation matrices.",
+          "source_statement": "On page twenty-one of version three, Francesca La Piana asks whether the full family of Arveson extreme points can be characterized."
+        },
+        "dependencies": "The source definitions are Definition Two dot One, Definition Two dot Nine, Remark Two dot Ten and Definitions Three dot One and Three dot Two. Lean uses Mathlib for finite sets, graphs, complex matrices and vectors.",
+        "domains": "Finite simple graphs are labeled by finite vertex types. All matrix and vector coordinates are complex and both internal sizes in a dilation are positive.",
+        "evidence": {
+          "audit_sha256": "9f7daabd98b743b3003319079612dc6b11ce14c1a6c2eb397ce397379a7837b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a283a11356cd81ab25cbf0866464015fc745a0d1d118b895e1aa9b84512acf23"
+        },
+        "nonvacuity": "At every positive level the diagonal identity array satisfies all family conditions. A direct sum gives an admissible trivial dilation and the all-zero vector array solves the homogeneous system.",
+        "preparer": "site-publication-e29b7bd9db4dbc118497196da637bc19e4aa1a77",
+        "reviewer": "site-review-cEdnKRmwEVu3wFvowUNv40SisCnRLmx6ZYJW-PZsKmE",
+        "source_sha256": "e2f53eb2bfb027e0b9c95cf78e768efea27f71328f3dfc7bd0f88d02015a7d95",
+        "target_digest": "2cb3608aa6895bdf680b6777eb6deffc37f737a20ea397255294b2970c90dc73"
+      },
       "source": {
         "authors": [
           "Francesca La Piana"
@@ -34,7 +58,7 @@
         "revision": "e29b7bd9db4dbc118497196da637bc19e4aa1a77",
         "sha256": "e2f53eb2bfb027e0b9c95cf78e768efea27f71328f3dfc7bd0f88d02015a7d95"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2cb3608aa6895bdf680b6777eb6deffc37f737a20ea397255294b2970c90dc73"
     }
   }

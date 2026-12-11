@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Gamma=(V,E)$ be any finite simple graph with $n=|V|$, and write $k\\sim j$ for adjacency.",
+      "id": "finite-graph",
+      "lean_fragment": "  ∀ (n : ℕ) (graph : SimpleGraph (Fin n)) (adjacencyDecidable : DecidableRel graph.Adj),\n    letI : DecidableRel graph.Adj := adjacencyDecidable\n    let neighbors : Fin n → Finset (Fin n) :=\n      fun j => Finset.univ.filter (fun k => graph.Adj k j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every internal size $s\\ge 1$, and every $X\\in\\mathcal M_s^{(\\Gamma)}$",
+      "id": "positive-level",
+      "lean_fragment": "    ∀ (size : ℕ), 0 < size →\n      ∀ (X : Fin n → Fin n → Matrix (Fin size) (Fin size) ℂ),\n        isGraphMagic size X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive semidefinite complex $s\\times s$ blocks",
+      "id": "positive-semidefinite-blocks",
+      "lean_fragment": "      fun (level : ℕ) (blocks : Fin n → Fin n → Matrix (Fin level) (Fin level) ℂ) =>\n        (∀ i j a b, star (blocks i j b a) = blocks i j a b) ∧\n        (∀ i j (v : Fin level → ℂ),\n          0 ≤ (Finset.univ.sum\n            (fun a => star (v a) * Matrix.mulVec (blocks i j) v a)).re) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k\\in V} X_{ik}=I_s,\\qquad\n\\sum_{k\\in V} X_{kj}=I_s,\\qquad",
+      "id": "row-column-sums",
+      "lean_fragment": "        (∀ i, Finset.univ.sum (fun k => blocks i k) = 1) ∧\n        (∀ j, Finset.univ.sum (fun k => blocks k j) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k\\sim j}X_{ik}=\\sum_{k\\sim i}X_{kj}",
+      "id": "graph-commutation",
+      "lean_fragment": "        (∀ i j, (neighbors j).sum (fun k => blocks i k) =\n          (neighbors i).sum (fun k => blocks k j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the paper's dilation definition of an Arveson extreme point. A point $X\\in\\mathcal M_s^{(\\Gamma)}$ is Arveson extreme if, for every positive integer $\\ell$ and every $Y\\in\\mathcal M_{s+\\ell}^{(\\Gamma)}$ with blocks\n$$\nY_{ij}=\\begin{pmatrix} X_{ij} & B_{ij}\\\\ B_{ij}^{*} & C_{ij}\\end{pmatrix}\n\\qquad(i,j\\in V),\n$$\nall the $s\\times\\ell$ blocks $B_{ij}$ vanish. The definition applies to all such arrays, including reducible ones.",
+      "id": "dilation-extremality",
+      "lean_fragment": "          (∀ (extra : ℕ), 0 < extra →\n            ∀ (Y : Fin n → Fin n → Matrix (Fin (size + extra)) (Fin (size + extra)) ℂ),\n              isGraphMagic (size + extra) Y →\n              (∀ i j (a b : Fin size),\n                Y i j (Fin.castAdd extra a) (Fin.castAdd extra b) = X i j a b) →\n              ∀ i j (a : Fin size) (b : Fin extra),\n                Y i j (Fin.castAdd extra a) (Fin.natAdd size b) = 0) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\beta_{ij}\\in\\operatorname{im}X_{ij}",
+      "id": "block-image-membership",
+      "lean_fragment": "          (∀ (β : Fin n → Fin n → Fin size → ℂ),\n            (∀ i j, ∃ v : Fin size → ℂ, Matrix.mulVec (X i j) v = β i j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k\\in V}\\beta_{ik}=0,\\qquad\n\\sum_{k\\in V}\\beta_{kj}=0,\\qquad\n\\sum_{k\\sim j}\\beta_{ik}=\\sum_{k\\sim i}\\beta_{kj}\n\\qquad(i,j\\in V).",
+      "id": "homogeneous-equations",
+      "lean_fragment": "            (∀ i, Finset.univ.sum (fun k => β i k) = 0) →\n            (∀ j, Finset.univ.sum (fun k => β k j) = 0) →\n            (∀ i j, (neighbors j).sum (fun k => β i k) =\n              (neighbors i).sum (fun k => β k j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Characterize the full family of Arveson extreme points of graph quantum magic squares. For every finite simple graph $\\Gamma$, every internal size $s\\ge 1$, and every $X\\in\\mathcal M_s^{(\\Gamma)}$, establish that $X$ is Arveson extreme if and only if the following homogeneous linear system in the vectors $\\beta_{ij}\\in\\mathbb C^s$ has only the zero solution.\n\n$$\n\\beta_{ij}\\in\\operatorname{im}X_{ij},\\qquad\n\\sum_{k\\in V}\\beta_{ik}=0,\\qquad\n\\sum_{k\\in V}\\beta_{kj}=0,\\qquad\n\\sum_{k\\sim j}\\beta_{ik}=\\sum_{k\\sim i}\\beta_{kj}\n\\qquad(i,j\\in V).\n$$",
+      "id": "biconditional",
+      "lean_fragment": "    ∀ (size : ℕ), 0 < size →\n      ∀ (X : Fin n → Fin n → Matrix (Fin size) (Fin size) ℂ),\n        isGraphMagic size X →\n          (∀ (extra : ℕ), 0 < extra →\n            ∀ (Y : Fin n → Fin n → Matrix (Fin (size + extra)) (Fin (size + extra)) ℂ),\n              isGraphMagic (size + extra) Y →\n              (∀ i j (a b : Fin size),\n                Y i j (Fin.castAdd extra a) (Fin.castAdd extra b) = X i j a b) →\n              ∀ i j (a : Fin size) (b : Fin extra),\n                Y i j (Fin.castAdd extra a) (Fin.natAdd size b) = 0) ↔\n          (∀ (β : Fin n → Fin n → Fin size → ℂ),\n            (∀ i j, ∃ v : Fin size → ℂ, Matrix.mulVec (X i j) v = β i j) →\n            (∀ i, Finset.univ.sum (fun k => β i k) = 0) →\n            (∀ j, Finset.univ.sum (fun k => β k j) = 0) →\n            (∀ i j, (neighbors j).sum (fun k => β i k) =\n              (neighbors i).sum (fun k => β k j)) →\n            ∀ i j, β i j = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e29b7bd9db4dbc118497196da637bc19e4aa1a77",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a pointwise characterization. The homogeneous equations in the block images have only the zero solution exactly when every admissible dilation has all its upper right blocks equal to zero.",
+      "credit": "Francesca La Piana asks for the full classification in Section Four, subsection Two. Her Definition Two dot Nine gives the dilation convention and Corollary Three dot Twelve proves extremality for graph quantum permutation matrices. The block image criterion is the formulation chosen for this target.",
+      "motivation": "The extreme points describe the dilation geometry of graph quantum magic squares. A finite linear criterion would identify these points for any finite simple graph at every positive internal size.",
+      "statement": "Characterize the full family of Arveson extreme points of graph quantum magic squares. For every finite simple graph $\\Gamma$, every internal size $s\\ge 1$, and every $X\\in\\mathcal M_s^{(\\Gamma)}$, establish that $X$ is Arveson extreme if and only if the following homogeneous linear system in the vectors $\\beta_{ij}\\in\\mathbb C^s$ has only the zero solution.\n\n$$\n\\beta_{ij}\\in\\operatorname{im}X_{ij},\\qquad\n\\sum_{k\\in V}\\beta_{ik}=0,\\qquad\n\\sum_{k\\in V}\\beta_{kj}=0,\\qquad\n\\sum_{k\\sim j}\\beta_{ik}=\\sum_{k\\sim i}\\beta_{kj}\n\\qquad(i,j\\in V).\n$$",
+      "title": "Arveson extreme points of graph quantum magic squares"
+    },
+    "zh": {
+      "contribution": "本题要求证明逐点判据。块像空间中的齐次方程组仅有零解，当且仅当每个符合条件的扩张的右上块全部为零。",
+      "credit": "Francesca La Piana 在第四节第二小节提出完整分类问题。定义二点九给出扩张约定，推论三点十二证明图量子置换矩阵的极点性。块像空间判据是本题选定的形式化表述。",
+      "motivation": "Arveson 极点描述图量子幻方的扩张结构。有限线性方程判据可用于判定任意有限简单图在每个正内部阶数上的极点。",
+      "statement": "刻画图量子幻方的整个 Arveson 极点族。证明对每个有限简单图 $\\Gamma$、每个内部阶数 $s\\ge 1$ 和每个 $X\\in\\mathcal M_s^{(\\Gamma)}$，$X$ 是 Arveson 极点，当且仅当下列关于向量 $\\beta_{ij}\\in\\mathbb C^s$ 的齐次线性系统只有零解。\n\n$$\n\\beta_{ij}\\in\\operatorname{im}X_{ij},\\qquad\n\\sum_{k\\in V}\\beta_{ik}=0,\\qquad\n\\sum_{k\\in V}\\beta_{kj}=0,\\qquad\n\\sum_{k\\sim j}\\beta_{ik}=\\sum_{k\\sim i}\\beta_{kj}\n\\qquad(i,j\\in V).\n$$",
+      "title": "图量子幻方的 Arveson 极点分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215747-EB85-GraphQuantumMagicSquareArvesonExtremePoints",
+  "review_scope": {
+    "boundary_cases": "The empty graph has vacuous vertex-indexed conditions. At one vertex the sole block is the identity. Empty neighborhoods yield zero sums. Singular blocks and reducible arrays remain in scope.",
+    "correspondence": {
+      "conclusion": "Arveson extremality at each point is equivalent to the homogeneous system in the block images having only the zero solution.",
+      "correspondence": "The finite neighbor filters match the source adjacency sums. The two finite index embeddings encode the dilation coordinate ranges. The matrix-vector preimage condition expresses membership in the block image.",
+      "definitions": "The source defines graph quantum magic squares by complex positive semidefinite blocks, unit row and column sums, and adjacency commutation. The dilation definition applies to reducible arrays as well.",
+      "hypotheses": "The graph is any finite simple graph and the point is a graph magic square at a positive internal level. A dilation is in the same family with prescribed upper-left blocks and a positive added level.",
+      "reviewer": "site-review-cEdnKRmwEVu3wFvowUNv40SisCnRLmx6ZYJW-PZsKmE",
+      "scope": "Section Four, subsection Two asks for the full pointwise classification. The present target specifies a finite linear criterion. Corollary Three dot Twelve establishes extremality of graph quantum permutation matrices.",
+      "source_statement": "On page twenty-one of version three, Francesca La Piana asks whether the full family of Arveson extreme points can be characterized."
+    },
+    "dependencies": "The source definitions are Definition Two dot One, Definition Two dot Nine, Remark Two dot Ten and Definitions Three dot One and Three dot Two. Lean uses Mathlib for finite sets, graphs, complex matrices and vectors.",
+    "domains": "Finite simple graphs are labeled by finite vertex types. All matrix and vector coordinates are complex and both internal sizes in a dilation are positive.",
+    "nonvacuity": "At every positive level the diagonal identity array satisfies all family conditions. A direct sum gives an admissible trivial dilation and the all-zero vector array solves the homogeneous system.",
+    "preparer": "site-publication-e29b7bd9db4dbc118497196da637bc19e4aa1a77",
+    "reviewer": "site-review-cEdnKRmwEVu3wFvowUNv40SisCnRLmx6ZYJW-PZsKmE",
+    "source_sha256": "e2f53eb2bfb027e0b9c95cf78e768efea27f71328f3dfc7bd0f88d02015a7d95",
+    "target_digest": "2cb3608aa6895bdf680b6777eb6deffc37f737a20ea397255294b2970c90dc73"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesca La Piana"
+    ],
+    "locator": "Section Four, subsection Two, pages twenty and twenty-one",
+    "path": "README.md",
+    "prior_credit": "Francesca La Piana poses the classification question. Definition Two dot Nine gives the dilation convention. Corollary Three dot Twelve proves extremality for graph quantum permutation matrices. The present formulation specifies a linear test for the full family.",
+    "revision": "e29b7bd9db4dbc118497196da637bc19e4aa1a77",
+    "sha256": "e2f53eb2bfb027e0b9c95cf78e768efea27f71328f3dfc7bd0f88d02015a7d95"
+  },
+  "source_digest": "e2f53eb2bfb027e0b9c95cf78e768efea27f71328f3dfc7bd0f88d02015a7d95",
+  "sources": {
+    "README.md": {
+      "sha256": "e2f53eb2bfb027e0b9c95cf78e768efea27f71328f3dfc7bd0f88d02015a7d95"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (graph : SimpleGraph (Fin n)) (adjacencyDecidable : DecidableRel graph.Adj),\n    letI : DecidableRel graph.Adj := adjacencyDecidable\n    let neighbors : Fin n → Finset (Fin n) :=\n      fun j => Finset.univ.filter (fun k => graph.Adj k j)\n    let isGraphMagic :=\n      fun (level : ℕ) (blocks : Fin n → Fin n → Matrix (Fin level) (Fin level) ℂ) =>\n        (∀ i j a b, star (blocks i j b a) = blocks i j a b) ∧\n        (∀ i j (v : Fin level → ℂ),\n          0 ≤ (Finset.univ.sum\n            (fun a => star (v a) * Matrix.mulVec (blocks i j) v a)).re) ∧\n        (∀ i, Finset.univ.sum (fun k => blocks i k) = 1) ∧\n        (∀ j, Finset.univ.sum (fun k => blocks k j) = 1) ∧\n        (∀ i j, (neighbors j).sum (fun k => blocks i k) =\n          (neighbors i).sum (fun k => blocks k j))\n    ∀ (size : ℕ), 0 < size →\n      ∀ (X : Fin n → Fin n → Matrix (Fin size) (Fin size) ℂ),\n        isGraphMagic size X →\n          (∀ (extra : ℕ), 0 < extra →\n            ∀ (Y : Fin n → Fin n → Matrix (Fin (size + extra)) (Fin (size + extra)) ℂ),\n              isGraphMagic (size + extra) Y →\n              (∀ i j (a b : Fin size),\n                Y i j (Fin.castAdd extra a) (Fin.castAdd extra b) = X i j a b) →\n              ∀ i j (a : Fin size) (b : Fin extra),\n                Y i j (Fin.castAdd extra a) (Fin.natAdd size b) = 0) ↔\n          (∀ (β : Fin n → Fin n → Fin size → ℂ),\n            (∀ i j, ∃ v : Fin size → ℂ, Matrix.mulVec (X i j) v = β i j) →\n            (∀ i, Finset.univ.sum (fun k => β i k) = 0) →\n            (∀ j, Finset.univ.sum (fun k => β k j) = 0) →\n            (∀ i j, (neighbors j).sum (fun k => β i k) =\n              (neighbors i).sum (fun k => β k j)) →\n            ∀ i j, β i j = 0)\n",
+    "state": "preparing",
+    "target_digest": "2cb3608aa6895bdf680b6777eb6deffc37f737a20ea397255294b2970c90dc73"
+  },
+  "target_id": "proposition"
+}
